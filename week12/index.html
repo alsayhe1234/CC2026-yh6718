@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Body Is a Brush</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Creative coding library -->
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+
+    <!-- Machine learning libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8.6/dist/teachablemachine-pose.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <p class="eyebrow">CREATIVE CODING / WORKING WITH MODELS</p>
+
+        <h1>The Body Is a Brush</h1>
+
+        <p class="subtitle">Painting Through Movement</p>
+    </header>
+
+    <main>
+
+        <div id="toolbar">
+
+            <button id="startButton">Start Camera</button>
+
+            <button id="clearButton">Clear Canvas</button>
+
+            <button id="saveButton">Save Artwork</button>
+
+            <span id="status">Camera is off</span>
+
+        </div>
+
+        <div id="workspace">
+
+            <div id="canvas-container"></div>
+
+            <aside id="sidebar">
+
+                <div id="webcam-container"></div>
+
+                <div class="recognition">
+                    <p>CURRENT BRUSH</p>
+                    <h2 id="currentPose">Idle</h2>
+                    <span id="confidence">Waiting for camera</span>
+                </div>
+
+                <div id="label-container"></div>
+
+                <div class="instructions">
+
+                    <h3>Movement Guide</h3>
+
+                    <p><strong>Idle</strong> — Arms down</p>
+                    <p><strong>Rise</strong> — Arms raised</p>
+                    <p><strong>Spread</strong> — Arms open</p>
+                    <p><strong>Gather</strong> — Palms together</p>
+                    <p><strong>Erase</strong> — Hands on hips</p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        <section class="description">
+
+            <h2>About the Project</h2>
+
+            <p>
+                The Body Is a Brush is an interactive generative art
+                project that transforms body movements into digital
+                brushstrokes. Instead of using a traditional painting
+                tool, participants use different body poses to control
+                the movement of colorful particles and create their
+                own abstract artwork.
+            </p>
+
+            <p>
+                I trained a custom pose classification model using
+                Google Teachable Machine. Five different body poses
+                correspond to five painting modes: Idle, Rise, Spread,
+                Gather, and Erase.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="sketch.js"></script>
+
+</body>
+</html>
