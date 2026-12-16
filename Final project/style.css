@@ -1,0 +1,154 @@
+*{box-sizing:border-box}body{margin:0;background:#080e19;color:#d7e1dc;font:15px/1.6 system-ui,sans-serif}main{max-width:1060px;margin:35px auto;padding:0 20px}small{letter-spacing:.2em;color:#a6b9ad}h1{font:normal clamp(30px,5vw,52px) Georgia,serif;color:#f4e4b4;margin:8px 0}button{background:#172a35;color:#f4e4b4;border:1px solid #52675f;padding:10px 16px;border-radius:5px;cursor:pointer}button:disabled{opacity:.45;cursor:default}.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}#status{font-size:13px}#stage{border:1px solid #30473f;border-radius:8px;overflow:hidden}canvas{display:block;width:100%!important;height:auto!important}a{color:#e7d391}
+/* Camera opacity control */
+
+.opacity-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #f5e3b1;
+}
+
+#cameraOpacity {
+    width: 140px;
+    accent-color: #e8d49a;
+    cursor: pointer;
+}
+
+#opacityValue {
+    min-width: 40px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Center the entire game interface */
+body {
+    text-align: center;
+}
+
+main {
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Center titles and descriptions */
+h1, h2, p, small {
+    text-align: center;
+}
+
+small {
+    display: block;
+}
+
+/* Center all game controls */
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 20px auto;
+}
+
+/* Center the camera opacity slider */
+.opacity-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+    margin: 8px 0;
+}
+
+/* Center music information */
+#audioInfo {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* Center game status */
+#status {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+/* Center the game canvas */
+#stage {
+    display: flex;
+    justify-content: center;
+    margin: 24px auto;
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+}
+
+/* Handwritten typography */
+
+body {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+}
+
+h1 {
+    font-family: 'Tangerine', cursive;
+    font-size: 86px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 15px 0;
+    color: #f4e2ae;
+}
+
+small {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    letter-spacing: 4px;
+}
+
+p {
+    font-size: 22px;
+}
+
+button,
+input,
+label,
+span {
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+}
+
+#audioInfo,
+#status {
+    font-size: 19px;
+}
+
+.opacity-control {
+    font-size: 20px;
+}
+
+input::file-selector-button {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+}
+
+/* Top spacing */
+
+main {
+    padding-top: 40px;
+}
+
+/* Firefly Symphony main title */
+
+main > small {
+    display: block;
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #a8cbb7;
+    text-align: center;
+    margin-bottom: 15px;
+}

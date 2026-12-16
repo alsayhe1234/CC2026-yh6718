@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Final Project - Firefly Symphony</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 2em;
+      color: #000000;
+      background-color: #f0f0f0;
+    }
+
+    a {
+      color: rgb(0, 0, 255);
+    }
+
+    a:hover {
+      text-decoration: dashed;
+    }
+    /* Reference page colors */
+
+body {
+    background-color: #0b1524;
+    color: #cbd5e1;
+}
+
+h1, h2, h3 {
+    color: #f4e2ae;
+}
+
+h2 {
+    border-bottom: 1px solid #354254;
+    padding-bottom: 15px;
+}
+
+p {
+    color: #cbd5e1;
+}
+
+a, a:visited {
+    color: #a8cbb7;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #f4e2ae;
+    text-decoration: underline;
+}
+
+li::marker {
+    color: #a8cbb7;
+}
+
+strong {
+    color: #f4e2ae;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #354254;
+}
+    /* Centered page layout */
+
+body {
+    text-align: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 30px;
+}
+
+h1, h2, h3, p {
+    text-align: center;
+}
+
+h2 {
+    margin-top: 50px;
+    padding-bottom: 18px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+/* Center reference lists */
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 25px auto;
+    text-align: center;
+}
+
+li {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+/* Reference images */
+
+img {
+    max-width: 48%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Back to game button */
+
+.back-button {
+    display: inline-block;
+    margin: 20px auto 30px;
+    padding: 12px 28px;
+    border: 1px solid #f4e2ae;
+    border-radius: 30px;
+    background: transparent;
+    color: #f4e2ae;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.back-button:visited {
+    color: #f4e2ae;
+}
+
+.back-button:hover {
+    background: #f4e2ae;
+    color: #0b1524;
+    text-decoration: none;
+}
+
+/* Side-by-side forest illustrations */
+
+.forest-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 1050px;
+    margin: 30px auto;
+    align-items: start;
+}
+
+.forest-gallery figure {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.forest-gallery img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.forest-gallery figcaption {
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+    color: #a8cbb7;
+    text-align: center;
+    margin-top: 12px;
+}
+h1 {
+    font-family: 'Tangerine', cursive;
+    font-size: 86px;
+    font-weight: 700;
+}
+
+h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 36px;
+}
+
+h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+}
+
+.subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 26px;
+}
+
+.back-button {
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+}
+  </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-button">
+    ← Back to the Ritual
+</a>
+    <h1>Firefly Symphony</h1>
+    
+    <p>A Gesture-Controlled Rhythm Game</p>
+
+
+<p>This prototype extends Week 9 Firefly Catcher using its ml5 HandPose index-finger tracking, mirrored webcam, Firefly class and Web Audio pentatonic notes. Targets now appear on a beat schedule and are judged by both position and timing.
+</p>
+
+
+
+<p>
+Default music: Nz-seven - 【New wave x Gunna TYPE BEAT x Chinese】 default-song.mp3;</p>
+<p>Background Picture: Hand draw by Yuqian He</p>
+ <!--Replace with your own image-->
+    <!--You can limit the size of your displayed image using "height" or "width" -->
+  <div class="forest-gallery">
+
+    <figure>
+        <img src="assets/forest-original.png"
+             alt="Original Forest">
+
+        <figcaption>
+            Original Forest — Before the Ritual
+        </figcaption>
+    </figure>
+
+    <figure>
+        <img src="assets/forest-restored.png"
+             alt="Restored Forest">
+
+        <figcaption>
+            Restored Forest — After the Ritual
+        </figcaption>
+    </figure>
+
+</div>
+
+
+<p>Choose mouse mode or enable hand tracking, then begin the ritual. Move the cursor into a target as the outer ring meets the inner ring. No click is needed. Successful hits increase prayer energy.</p>
+
+
+
+<h2>Rendering and Creative Coding</h2>
+
+<p>
+  Used technology: p5.js 2.3.4 in the prototype.
+  The draw loop composites forest images, webcam, targets,
+  cursors and interface. push/pop isolate transformations
+  and tint. Glow is built from translucent concentric circles;
+  particles use velocity and lifetime.
+</p>
+
+<p>Most of these techniques are what we learned in class:</p>
+
+<ul>
+  <li><a href="https://p5js.org/reference/" target="_blank">p5.js Reference — Core API and Drawing Lifecycle</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/createCanvas/" target="_blank">createCanvas — Logical Drawing Surface</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/draw/" target="_blank">draw — Animation Loop</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/image/" target="_blank">image — Composite Artwork and Camera</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/tint/" target="_blank">tint — Image Opacity and Restoration Blending</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/loadImage/" target="_blank">loadImage — Load Original PNG Assets</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/push/" target="_blank">push — Save Rendering State</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/pop/" target="_blank">pop — Restore Rendering State</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/lerp/" target="_blank">lerp — Interpolation and Smooth Transitions</a></li>
+
+  <li><a href="https://natureofcode.com/" target="_blank">The Nature of Code — Daniel Shiffman: Particles, Motion and Creative Simulation</a></li>
+</ul>
+
+
+<h2>Hand Tracking and Camera</h2>
+
+<p>
+  Used technology: ml5 HandPose 1. Read each detected hand's
+  index fingertip, landmark 8, and map camera coordinates
+  to the mirrored canvas. A cursor array supports multiple
+  fingertips; mouse mode supplies one point.
+  Tracking and webcam visibility are separate.
+</p>
+
+<ul>
+  <li><a href="https://ml5js.org/" target="_blank">ml5.js — Machine Learning for Creative Coding</a></li>
+
+  <li><a href="https://docs.ml5js.org/#/reference/handpose" target="_blank">ml5.js HandPose Documentation</a></li>
+
+  <li><a href="https://github.com/ml5js/ml5-next-gen" target="_blank">ml5.js Source Repository</a></li>
+
+  <li><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker" target="_blank">MediaPipe Hand Landmarker</a></li>
+
+  <li><a href="https://arxiv.org/abs/2006.10214" target="_blank">MediaPipe Hands — Research Paper</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/createCapture/" target="_blank">p5.js createCapture — Camera Input</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia" target="_blank">MDN getUserMedia — Camera Access and Permissions</a></li>
+
+  <li><a href="https://gery.casiez.net/1euro/" target="_blank">One Euro Filter — Further Reading on Adaptive Jitter Filtering</a></li>
+</ul>
+
+
+<h2>Audio Import and Synchronization</h2>
+
+<p>
+  The biggest technical challenge will be synchronizing hand
+  gestures, visual animations, and musical beats.
+</p>
+
+<p>
+  Unlike a traditional rhythm game that uses a mouse or
+  keyboard, webcam-based hand tracking may introduce delays
+  or unstable tracking positions. I will need to experiment
+  with different timing windows and collision detection
+  methods to make the interaction feel responsive and natural.
+</p>
+
+<p>
+  I also need to learn how to schedule musical beats accurately
+  instead of relying entirely on frameCount, since the frame
+  rate may change while the program is running.
+</p>
+
+<p>
+  Another challenge will be translating the player's performance
+  into meaningful visual feedback. Instead of simply increasing
+  a numerical score, I need to determine how accumulated energy
+  can affect the brightness of the orb and potentially the
+  surrounding environment.
+</p>
+
+<ul>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank">Web Audio API</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob/arrayBuffer" target="_blank">Blob.arrayBuffer — Reading Audio File Data</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData" target="_blank">decodeAudioData — Audio Decoding</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer" target="_blank">AudioBuffer — Audio Sample Data and Metadata</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer/getChannelData" target="_blank">getChannelData — Accessing PCM Sample Data</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioBufferSourceNode" target="_blank">AudioBufferSourceNode — Audio Playback</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/currentTime" target="_blank">currentTime — Audio Clock and Synchronization</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/suspend" target="_blank">AudioContext.suspend — Pause Audio Playback</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/resume" target="_blank">AudioContext.resume — Resume Audio Playback</a></li>
+</ul>
+
+
+<h2>Automatic Beatmap Generation</h2>
+
+<ul>
+  <li><a href="https://doi.org/10.1109/TSA.2005.851998" target="_blank">Bello et al. (2005) — A Tutorial on Onset Detection in Music Signals</a></li>
+
+  <li><a href="https://librosa.org/doc/main/onset.html" target="_blank">librosa — Onset Detection</a></li>
+
+  <li><a href="https://librosa.org/doc/main/generated/librosa.feature.rms.html" target="_blank">librosa — Root Mean Square (RMS) Analysis</a></li>
+
+  <li><a href="https://essentia.upf.edu/reference/std_RhythmExtractor2013.html" target="_blank">Essentia RhythmExtractor2013 — Tempo and Beat Tracking</a></li>
+
+  <li><a href="https://aubio.org/" target="_blank">aubio — Audio Analysis Library</a></li>
+
+  <li><a href="https://meyda.js.org/" target="_blank">Meyda — JavaScript Audio Feature Extraction</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode" target="_blank">MDN AnalyserNode — Optional Real-Time Audio Analysis</a></li>
+</ul>
+
+
+<h2>Rhythm Mechanics</h2>
+
+<ul>
+  <li><a href="https://osu.ppy.sh/" target="_blank">osu! — Timed Targets and Rhythm Interaction</a></li>
+
+  <li><a href="https://osu.ppy.sh/wiki/en/Gameplay" target="_blank">osu! Gameplay — Rhythm Gameplay Reference</a></li>
+
+  <li><a href="https://osu.ppy.sh/wiki/en/Beatmap" target="_blank">osu! Beatmap — Chart Terminology</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/dist/" target="_blank">p5.js dist — Distance Calculation</a></li>
+
+  <li><a href="https://p5js.org/reference/p5/constrain/" target="_blank">p5.js constrain — Value Constraints</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/quadraticCurveTo" target="_blank">MDN quadraticCurveTo — Quadratic Bézier Curves</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash" target="_blank">MDN setLineDash — Dashed Movement Paths</a></li>
+
+  <li><a href="https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection" target="_blank">MDN 2D Collision Detection</a></li>
+
+  <li><a href="https://gameprogrammingpatterns.com/state.html" target="_blank">Game Programming Patterns — State Pattern</a></li>
+</ul>
+
+
+<h2>Artistic and Interaction Visual References</h2>
+
+<ul>
+  <li><a href="https://beatsaber.com/" target="_blank">Beat Saber — Rhythm Expressed Through Physical Movement</a></li>
+
+  <li><a href="https://www.flong.com/archive/projects/mis/" target="_blank">The Manual Input Sessions — Golan Levin &amp; Zachary Lieberman: Gesture as Audiovisual Performance</a></li>
+
+  <li><a href="https://www.orithegame.com/" target="_blank">Ori and the Will of the Wisps — Luminous Forest Atmosphere and Environmental Storytelling</a></li>
+
+  <li><a href="https://www.tomsguide.com/news/ori-and-the-will-of-the-wisps-is-a-reminder-that-gaming-still-has-a-soul" target="_blank">Tom's Guide — Ori and the Will of the Wisps Visual Reference</a></li>
+
+  <li><a href="https://www.infobae.com/america/ciencia-america/2024/08/30/el-resplandor-de-las-luciernagas-una-teoria-renovada-y-su-lucha-por-sobrevivir/" target="_blank">Infobae — Firefly Illustration and Ecological Context (August 30, 2024)</a></li>
+
+  <li><a href="https://www.teamlab.art/" target="_blank">teamLab — Immersive Interactive Environments</a></li>
+</ul>
+<a href="index.html" class="back-button">
+    ← Back to the Ritual
+</a>
+
+</body>
+</html>
